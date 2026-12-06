@@ -1,59 +1,123 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#111827">
-  <title>VICE CITY LIFE — Open World</title>
-  <link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101820" />
+
+  <title>VICE CITY LIFE</title>
+
+  <meta
+    name="description"
+    content="VICE CITY LIFE — 3D ochiq dunyo o‘yini"
+  />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #101820;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      position: relative;
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    #loading {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background: #101820;
+      color: white;
+      text-align: center;
+    }
+
+    #loading h1 {
+      margin: 0 0 12px;
+      color: #35d0ff;
+      font-size: 30px;
+      letter-spacing: 3px;
+    }
+
+    #loading p {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    #error {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #7f1d1d;
+      color: white;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+  </style>
 </head>
+
 <body>
-  <main id="game"></main>
-  <div id="hud">
-    <header class="top">
-      <div class="logo"><span>VI</span><div><b>VICE CITY LIFE</b><small>OPEN WORLD • ROLEPLAY</small></div></div>
-      <div class="stats">
-        <div><small>BALANS</small><b id="cash">$500</b></div>
-        <div><small>HOLAT</small><b id="mode">PIYODA</b></div>
-        <div><small>QIDIRUV</small><b id="stars">☆☆☆☆☆</b></div>
-      </div>
-    </header>
-    <section class="mission panel">
-      <small class="pink">SHAHAR HAYOTI</small>
-      <b id="missionName">Birinchi ish</b>
-      <p id="missionDesc">Xaritadagi sariq belgiga boring. Ishni bajaring va pul ishlang.</p>
-      <div class="missionFoot"><span id="missionPay">Mukofot: $250</span><button id="missionStart">ISHLASH</button></div>
-    </section>
-    <section class="right panel">
-      <div class="rightTitle">O‘YIN MENYUSI</div>
-      <button data-ui="shop">AVTOSALON</button>
-      <button data-ui="jobs">ISHLAR</button>
-      <button data-ui="inventory">JIHOZLAR</button>
-      <button data-ui="save">SAQLASH</button>
-      <div class="tip">Yaqin obyektlar uchun <kbd>F</kbd> bosing</div>
-    </section>
-    <div id="toast" class="toast"></div>
-    <div id="dialog" class="dialog panel hidden">
-      <button class="close" id="closeDialog">×</button>
-      <small class="pink" id="dialogTag">SHAHAR</small>
-      <h2 id="dialogTitle">Menyu</h2>
-      <div id="dialogBody"></div>
-    </div>
-    <div class="controls">
-      <b>BOSHQARUV</b>
-      <span><kbd>W A S D</kbd> yurish / haydash</span>
-      <span><kbd>E</kbd> mashinaga chiqish</span>
-      <span><kbd>F</kbd> foydalanish / gaplashish</span>
-      <span><kbd>SPACE</kbd> sakrash</span>
-      <span><kbd>SHIFT</kbd> yugurish</span>
-      <span><kbd>R</kbd> mashinani tiklash</span>
-    </div>
-    <div class="touch">
-      <div class="pad"><button data-key="w">▲</button><div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div></div>
-      <div class="touchActions"><button data-action="e">E · AVTO</button><button data-action="f">F · ISH</button></div>
-    </div>
-    <div class="footer">VICE CITY LIFE <i>●</i> BUILD 1.0</div>
+  <div id="loading">
+    <h1>VICE CITY LIFE</h1>
+    <p>O‘yin yuklanmoqda...</p>
   </div>
-  <script type="module" src="/main.js"></script>
+
+  <div id="error"></div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <script type="module">
+    const errorBox = document.getElementById("error");
+    const loading = document.getElementById("loading");
+
+    window.addEventListener("error", (event) => {
+      errorBox.style.display = "block";
+      errorBox.textContent =
+        "Xatolik: " + (event.message || "Noma’lum xatolik");
+    });
+
+    window.addEventListener("unhandledrejection", (event) => {
+      errorBox.style.display = "block";
+      errorBox.textContent =
+        "Yuklash xatoligi: " +
+        (event.reason?.message || String(event.reason));
+    });
+
+    try {
+      await import("./main.js");
+      loading.style.display = "none";
+    } catch (error) {
+      loading.style.display = "none";
+      errorBox.style.display = "block";
+      errorBox.textContent =
+        "O‘yin ishga tushmadi: " + error.message;
+      console.error(error);
+    }
+  </script>
 </body>
 </html>
