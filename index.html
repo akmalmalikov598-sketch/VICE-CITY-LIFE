@@ -2,24 +2,17 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101820" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101820">
   <title>VICE CITY LIFE</title>
-
-  <meta
-    name="description"
-    content="VICE CITY LIFE — 3D ochiq dunyo o‘yini"
-  />
 
   <style>
     * {
       box-sizing: border-box;
     }
 
-    html,
-    body {
+    html, body {
       width: 100%;
       height: 100%;
       margin: 0;
@@ -28,15 +21,10 @@
       font-family: Arial, sans-serif;
     }
 
-    body {
-      position: relative;
-    }
-
     #gameCanvas {
       display: block;
       width: 100%;
       height: 100%;
-      outline: none;
     }
 
     #loading {
@@ -49,19 +37,11 @@
       flex-direction: column;
       background: #101820;
       color: white;
-      text-align: center;
     }
 
     #loading h1 {
-      margin: 0 0 12px;
       color: #35d0ff;
-      font-size: 30px;
       letter-spacing: 3px;
-    }
-
-    #loading p {
-      color: #cbd5e1;
-      font-size: 14px;
     }
 
     #error {
@@ -75,7 +55,6 @@
       border-radius: 8px;
       background: #7f1d1d;
       color: white;
-      font-size: 13px;
       overflow-wrap: anywhere;
     }
   </style>
@@ -91,33 +70,30 @@
 
   <canvas id="gameCanvas"></canvas>
 
-  <script type="module">
+  <script type="module" src="./main.js"></script>
+
+  <script>
     const errorBox = document.getElementById("error");
     const loading = document.getElementById("loading");
 
-    window.addEventListener("error", (event) => {
+    window.addEventListener("error", function(event) {
       errorBox.style.display = "block";
       errorBox.textContent =
         "Xatolik: " + (event.message || "Noma’lum xatolik");
+      loading.style.display = "none";
     });
 
-    window.addEventListener("unhandledrejection", (event) => {
+    window.addEventListener("unhandledrejection", function(event) {
       errorBox.style.display = "block";
       errorBox.textContent =
         "Yuklash xatoligi: " +
         (event.reason?.message || String(event.reason));
+      loading.style.display = "none";
     });
 
-    try {
-      await import("./main.js");
+    window.addEventListener("game-ready", function() {
       loading.style.display = "none";
-    } catch (error) {
-      loading.style.display = "none";
-      errorBox.style.display = "block";
-      errorBox.textContent =
-        "O‘yin ishga tushmadi: " + error.message;
-      console.error(error);
-    }
+    });
   </script>
 </body>
 </html>
